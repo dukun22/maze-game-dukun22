@@ -1,3 +1,11 @@
+// Temple of the Nine Gates — a first-person raycast maze expedition through a jungle temple:
+// 9 named gates (15x15 up to 31x31 mazes), 3 guardian kinds, locked doors and brass keys,
+// spike pits and dart walls, 100 collectible relics, a fog-of-war map that fills in as you
+// explore, and runs that are timed and step-counted. All art and audio are procedural; the
+// game is plain static files under game/ that a desktop browser plays offline.
+// This entrypoint copies game/ and screenshots/ to /output and writes dossier.json, the
+// summary the judge reads, with the vendored make.fun library.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -21,6 +29,9 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+const ENTRY_NAME = 'Temple of the Nine Gates';
+console.log(`${ENTRY_NAME}: handing in 9 raycast mazes, screenshots and dossier to ${out}`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
